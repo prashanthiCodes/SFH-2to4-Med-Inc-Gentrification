@@ -669,8 +669,9 @@ export default function MapView({ mode }: Props) {
 
     map.on("load", async () => {
       try {
-        const response = await fetch("/data/chicago_housing_tracts.geojson");
-
+       const response = await fetch(
+  `${process.env.NODE_ENV === "production" ? "/SFH-2to4-Med-Inc-Gentrification" : ""}/data/chicago_housing_tracts.geojson`
+);
         if (!response.ok) {
           throw new Error(`GeoJSON error: ${response.status}`);
         }
